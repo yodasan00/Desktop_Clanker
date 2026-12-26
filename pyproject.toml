@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clanker-core"
+version = "0.1.0"
+description = "Clanker: standalone, voice-first, personalized AI companion core"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+cloud = [
+    "google-genai>=1.0.0",
+]
+audio = [
+    "numpy>=1.26.0",
+    "sounddevice>=0.4.6",
+]
+voice = [
+    "silero-vad>=5.1.0",
+    "openwakeword>=0.6.0",
+    "kokoro-onnx>=0.4.0",
+]
+device = [
+    "websockets>=12.0",
+    "pyserial>=3.5",
+]
+music = [
+    "yt-dlp>=2024.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+]
+
+[project.scripts]
+clanker = "clanker_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,26 @@
+# Raspberry Pi 4 I2S Configuration for INMP441 Mic + SmartElex MAX98357A Amp
+#
+# 1. Add to /boot/firmware/config.txt (Bookworm) and reboot:
+# ------------------------------------------------------------------------------
+dtparam=i2s=on
+dtoverlay=hifiberry-dac
+dtoverlay=googlevoicehat-soundcard
+
+# 2. Wiring Reference:
+#   INMP441 Mic:
+#     VDD -> 3.3V (Pin 1) | GND -> GND (Pin 6) | L/R -> GND
+#     SCK -> GPIO 18 (Pin 12) | WS -> GPIO 19 (Pin 35) | SD -> GPIO 20 (Pin 38)
+#   MAX98357A Amp + 0.5W 8-ohm Speaker:
+#     VIN -> 5V (Pin 2) | GND -> GND (Pin 9)
+#     BCLK -> GPIO 18 (Pin 12) | LRC -> GPIO 19 (Pin 35) | DIN -> GPIO 21 (Pin 40)
+#   Physical Controls (optional):
+#     PTT Button  -> GPIO 17 (Pin 11) <-> GND
+#     Mode Switch -> GPIO 27 (Pin 13) <-> GND (closed=Wake-Word, open=PTT)
+#
+# 3. Speaker Safety (0.5W 8-ohm):
+#   Set softvol/ALSA Master volume <= 50% (e.g. `amixer sset Master 45%`) so
+#   the MAX98357A does not overdrive the 0.5W speaker.
+#
+# 4. Verify devices after reboot:
+#   arecord -l
+#   aplay -l

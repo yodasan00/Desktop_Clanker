@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data, audio, and models
+*.db
+*.sqlite
+*.sqlite3
+*.wav
+*.pcm
+*.onnx
+*.bin
+models/
+logs/

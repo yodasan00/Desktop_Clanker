@@ -1,0 +1,17 @@
+[Unit]
+Description=Clanker AI Companion (Voice + ESP32 Face)
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/Desktop_Clanker
+ExecStart=/home/pi/Desktop_Clanker/.venv/bin/python -m clanker_core.voice_cli --hands-free
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
