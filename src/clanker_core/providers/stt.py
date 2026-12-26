@@ -40,7 +40,7 @@ class WhisperCppSTTProvider:
         self,
         whisper_bin: str = "whisper-cli",
         model_path: str | None = None,
-        timeout_s: float = 20.0,
+        timeout_s: float = 45.0,
         prompt: str = "Hey Clanker, Yaad.",
     ) -> None:
         self._bin = whisper_bin
@@ -110,9 +110,16 @@ class WhisperCppSTTProvider:
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
             )
-            stdout, stderr = await asyncio.wait_for(
-                proc.communicate(), timeout=self._timeout_s
-            )
+            try:
+                stdout, stderr = await asyncio.wait_for(
+                    proc.communicate(), timeout=self._timeout_s
+                )
+            except asyncio.TimeoutError as exc:
+                proc.kill()
+                await proc.wait()
+                raise RuntimeError(
+                    f"whisper.cpp timed out after {self._timeout_s:.0f}s"
+                ) from exc
             if proc.returncode != 0:
                 err_msg = stderr.decode("utf-8", errors="replace").strip()
                 raise RuntimeError(f"whisper.cpp failed ({proc.returncode}): {err_msg}")

@@ -73,7 +73,7 @@ async def bench_stt(settings: ClankerSettings, pcm: bytes, sr: int) -> None:
         rtf = elapsed / audio_dur if audio_dur > 0 else 0.0
         print(f"[STT whisper.cpp] elapsed={elapsed:.2f}s | RTF={rtf:.2f} | text={tr.text!r}")
     except Exception as exc:
-        print(f"[STT whisper.cpp] error: {exc}")
+        print(f"[STT whisper.cpp] error: {type(exc).__name__}: {exc}")
 
 
 async def bench_ollama(settings: ClankerSettings) -> None:
@@ -91,7 +91,7 @@ async def bench_ollama(settings: ClankerSettings) -> None:
         tps = tokens / elapsed if elapsed > 0 else 0.0
         print(f"[LLM Ollama {settings.ollama_model}] chunks={tokens} | elapsed={elapsed:.2f}s | {tps:.1f} chunks/s")
     except Exception as exc:
-        print(f"[LLM Ollama] error: {exc}")
+        print(f"[LLM Ollama] error: {type(exc).__name__}: {exc}")
 
 
 async def main() -> None:
