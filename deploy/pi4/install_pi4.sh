@@ -8,7 +8,7 @@ cd "$ROOT_DIR"
 echo "=== 1. Installing system packages ==="
 sudo apt-get update
 sudo apt-get install -y \
-  python3-venv python3-dev build-essential cmake git \
+  python3-venv python3-dev build-essential cmake git swig liblgpio-dev \
   libportaudio2 portaudio19-dev mpv alsa-utils
 
 echo "=== 2. Creating Python venv & installing Clanker ==="
